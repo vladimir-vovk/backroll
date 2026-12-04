@@ -5,10 +5,10 @@ Backups rolling utility using the GFS rotation scheme.
 Grandfather-father-son backup (GFS) is a common rotation scheme for
 backup media with three cycles: daily, weekly, and monthly.
 
-By default, backroll will copy "<files...>" into the "<dest>/daily" folder
-and keep the last 14 files (2 weeks). It will also copy "<files...>" into
-the "<dest>/weekly" on every Monday and keep the last 8 files (2 months).
-And it will copy "<files...>" into "<dest>/monthly" on the 1st and 15th
+By default, backroll will copy `<files...>` into the `<dest>/daily` folder
+and keep the last 14 files (2 weeks). It will also copy `<files...>` into
+the `<dest>/weekly` on every Monday and keep the last 8 files (2 months).
+And it will copy `<files...>` into `<dest>/monthly` on the 1st and 15th
 and keep the last 12 files (1 year).
 
 It also could copy files to S3-compatible storage with the `--s3` option.
