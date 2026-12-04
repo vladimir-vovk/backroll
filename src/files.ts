@@ -59,14 +59,15 @@ type WeeklyArgs = DailyArgs & {
 const weekly = async ({ files, dest, keep, dayOfWeek, dryRun }: WeeklyArgs) => {
 	const todayDay = new Date().getDay()
 	const dayOfWeekArray = Array.isArray(dayOfWeek) ? dayOfWeek : [dayOfWeek]
+	const { exists, path } = await checkDirExists(`${dest}/weekly`)
 
-	if (!dayOfWeekArray.includes(todayDay)) {
+	// First time copy files anyway
+	if (!dayOfWeekArray.includes(todayDay) && exists) {
 		return
 	}
 
 	log('\n  🗓️ Weekly\n', { type: 'raw' })
 
-	const { exists, path } = await checkDirExists(`${dest}/weekly`)
 	if (!exists) {
 		await createDir({ path, dryRun })
 	}
@@ -91,14 +92,15 @@ const monthly = async ({
 }: MonthlyArgs) => {
 	const todayDate = new Date().getDate()
 	const dayOfMonthArray = Array.isArray(dayOfMonth) ? dayOfMonth : [dayOfMonth]
+	const { exists, path } = await checkDirExists(`${dest}/monthly`)
 
-	if (!dayOfMonthArray.includes(todayDate)) {
+	// First time copy files anyway
+	if (!dayOfMonthArray.includes(todayDate) && exists) {
 		return
 	}
 
 	log('\n  🈷️ Monthly\n', { type: 'raw' })
 
-	const { exists, path } = await checkDirExists(`${dest}/monthly`)
 	if (!exists) {
 		await createDir({ path, dryRun })
 	}

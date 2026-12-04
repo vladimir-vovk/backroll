@@ -135,6 +135,17 @@ export const removeOldFilesS3 = async ({
 	}
 }
 
+const isS3PrefixExists = async (path: string) => {
+	const s3 = getS3Client()
+	const prefix = path.endsWith('/') ? path : `${path}/`
+	const result = await s3.list({
+		prefix,
+		maxKeys: 1,
+	})
+
+	return (result.contents?.length ?? 0) > 0
+}
+
 type DailyArgs = {
 	files: string[]
 	dest: string
@@ -161,12 +172,15 @@ const weekly = async ({ files, dest, keep, dayOfWeek, dryRun }: WeeklyArgs) => {
 	const todayDay = new Date().getDay()
 	const dayOfWeekArray = Array.isArray(dayOfWeek) ? dayOfWeek : [dayOfWeek]
 
-	if (!dayOfWeekArray.includes(todayDay)) {
+	const to = `${dest}/weekly`
+	const exists = await isS3PrefixExists(to)
+
+	// First time copy files anyway
+	if (!dayOfWeekArray.includes(todayDay) && exists) {
 		return
 	}
 
 	log('\n  🗓️ Weekly\n', { type: 'raw' })
-	const to = `${dest}/weekly`
 
 	for (const file of files) {
 		await copyFileS3({ from: file, to, dryRun })
@@ -189,13 +203,15 @@ const monthly = async ({
 	const todayDate = new Date().getDate()
 	const dayOfMonthArray = Array.isArray(dayOfMonth) ? dayOfMonth : [dayOfMonth]
 
-	if (!dayOfMonthArray.includes(todayDate)) {
+	const to = `${dest}/monthly`
+	const exists = await isS3PrefixExists(to)
+
+	// First time copy files anyway
+	if (!dayOfMonthArray.includes(todayDate) && exists) {
 		return
 	}
 
 	log('\n  🈷️ Monthly\n', { type: 'raw' })
-
-	const to = `${dest}/monthly`
 
 	for (const file of files) {
 		await copyFileS3({ from: file, to, dryRun })
