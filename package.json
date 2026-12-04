@@ -2,9 +2,30 @@
 	"name": "backroll",
 	"type": "module",
 	"version": "1.1.0",
+	"description": "Backups rolling utility using the GFS rotation scheme",
+	"keywords": [
+		"backup",
+		"rolling",
+		"gfs",
+		"s3"
+	],
+	"author": "Vladimir Vovk",
+	"homepage": "https://github.com/vladimir-vovk/backroll",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/vladimir-vovk/backroll.git"
+	},
+	"bugs": {
+		"url": "https://github.com/vladimir-vovk/backroll/issues"
+	},
+	"license": "ISC",
 	"bin": {
 		"backroll": "./src/cli.ts"
 	},
+	"files": [
+		"src",
+		"README.md"
+	],
 	"scripts": {
 		"dev": "bun src/cli.ts",
 		"format": "bunx --bun @biomejs/biome format --write",
