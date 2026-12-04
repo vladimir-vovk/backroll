@@ -30,7 +30,7 @@ Options:
   --keep-daily    how many daily files to keep (default 14)
   --keep-weekly   how many weekly files to keep (default 8)
   --day-of-week   day for weekly backup: 0 - Sun, 1 - Mon, ... (default Mon)
-  --keep-monthly  how many monthly files to keep (default 12)
+  --keep-monthly  how many monthly files to keep (default 24)
   --day-of-month  day for monthly backup (default 1 and 15)
   --clean         remove original files
   --s3            store backups to S3 compatible service
@@ -83,7 +83,7 @@ services:
     command:
       - |
         pg_dump -Fc > /backup/myapp.dump
-        backroll --clean /backup/myapp.dump /backup
+        backroll --s3 --clean /backup/myapp.dump /backup
 
 # Using "networks" to access Postgres running on the same VPS.
 # Otherwise it could be removed.
