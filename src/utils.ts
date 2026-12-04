@@ -68,7 +68,7 @@ type LogOptions = {
 }
 
 export const log = (message?: string, options?: LogOptions) => {
-	const { type } = options ?? { type: 'info' }
+	const { type } = options ?? { type: 'raw' }
 
 	if (type === 'error') {
 		const emoji = errorEmoji()
