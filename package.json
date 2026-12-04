@@ -1,0 +1,23 @@
+{
+	"name": "backroll",
+	"type": "module",
+	"version": "1.1.0",
+	"bin": {
+		"backroll": "./src/cli.ts"
+	},
+	"scripts": {
+		"dev": "bun src/cli.ts",
+		"format": "bunx --bun @biomejs/biome format --write",
+		"lint-biome": "bunx --bun @biomejs/biome lint --write",
+		"lint-ts": "bunx tsc --noEmit",
+		"typecheck": "bun check",
+		"lint": "bun typecheck && bun lint-ts && bun lint-biome"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.9",
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^7"
+	}
+}
