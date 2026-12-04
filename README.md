@@ -13,6 +13,8 @@ and keep the last 24 files (1 year).
 
 It also could copy files to S3-compatible storage with the `--s3` option.
 
+<img src="./screen.gif" width="800"></img>
+
 ## Usage
 
 ```
