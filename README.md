@@ -15,7 +15,7 @@ It also could copy files to S3-compatible storage with the `--s3` option.
 
 <img src="./screen.gif" width="800"></img>
 
-[Backup Rotation Using S3 Bucket with Backroll](https://dev.to/vladimirvovk/backups-rotation-using-s3-bucket-with-backroll-29oc).
+[Backup Rotation Using S3 Bucket with Backroll](https://vladimir.vovk.in/blog/backup-rotation-using-s3-bucket-with-backroll/)
 
 ## Usage
 
