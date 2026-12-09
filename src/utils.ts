@@ -2,6 +2,10 @@ import { mkdir, readdir } from 'node:fs/promises'
 import { basename, join, resolve } from 'node:path'
 import type { BackrollOptions } from './types'
 
+export const trimLeftSlash = (path: string) => {
+	return path.startsWith('/') ? path.slice(1) : path
+}
+
 export const parseOptions = (options: BackrollOptions) => {
 	const keepDaily = Math.abs(Number(options['keep-daily'])) || 14
 	const keepWeekly = Math.abs(Number(options['keep-weekly'])) || 8

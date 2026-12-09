@@ -2,7 +2,13 @@ import { resolve } from 'node:path'
 import { S3Client } from 'bun'
 import { checkFilesExists } from './files'
 import type { BackrollArgs } from './types'
-import { cleanFiles, log, nameWithTimestamp, parseOptions } from './utils'
+import {
+	cleanFiles,
+	log,
+	nameWithTimestamp,
+	parseOptions,
+	trimLeftSlash,
+} from './utils'
 
 let s3Client: S3Client | undefined
 
@@ -155,7 +161,7 @@ type DailyArgs = {
 
 const daily = async ({ files, dest, keep, dryRun }: DailyArgs) => {
 	log('  📅 Daily\n', { type: 'raw' })
-	const to = `${dest}/daily`
+	const to = `${trimLeftSlash(dest)}/daily`
 
 	for (const file of files) {
 		await copyFileS3({ from: file, to, dryRun })
@@ -172,7 +178,7 @@ const weekly = async ({ files, dest, keep, dayOfWeek, dryRun }: WeeklyArgs) => {
 	const todayDay = new Date().getDay()
 	const dayOfWeekArray = Array.isArray(dayOfWeek) ? dayOfWeek : [dayOfWeek]
 
-	const to = `${dest}/weekly`
+	const to = `${trimLeftSlash(dest)}/weekly`
 	const exists = await isS3PrefixExists(to)
 
 	// First time copy files anyway
@@ -203,7 +209,7 @@ const monthly = async ({
 	const todayDate = new Date().getDate()
 	const dayOfMonthArray = Array.isArray(dayOfMonth) ? dayOfMonth : [dayOfMonth]
 
-	const to = `${dest}/monthly`
+	const to = `${trimLeftSlash(dest)}/monthly`
 	const exists = await isS3PrefixExists(to)
 
 	// First time copy files anyway
