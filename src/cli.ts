@@ -38,7 +38,7 @@ const getArgs = (): BackrollArgs => {
 				},
 				'day-of-month': {
 					type: 'string',
-					default: '1',
+					default: '[1, 17]',
 				},
 				clean: {
 					type: 'boolean',
@@ -84,9 +84,9 @@ Backups rolling utility using the GFS rotation scheme.
   backup media with three cycles: daily, weekly, and monthly.
 
   By default, backroll will copy "<files...>" into the "<dest>/daily" folder
-  and keep the last 14 files (2 weeks). It will also copy "<files...>" into the 
-  "<dest>/weekly" on every Monday and keep the last 8 files (2 months).  And it 
-  will copy "<files...>" into "<dest>/monthly" on the 1st and 15th and 
+  and keep the last 14 files (2 weeks). It will also copy "<files...>" into the
+  "<dest>/weekly" on every Monday and keep the last 8 files (2 months).  And it
+  will copy "<files...>" into "<dest>/monthly" on the 1st and 15th and
   keep the last 24 files (1 year).
 
 Arguments:
@@ -96,6 +96,7 @@ Arguments:
 Options:
   -v, --version   print version
   -h, --help      print help
+  --dry-run       simulate what would happen (do not copy anything)
   --keep-daily    how many daily files to keep (default 14)
   --keep-weekly   how many weekly files to keep (default 8)
   --day-of-week   day for weekly backup: 0 - Sun, 1 - Mon, ... (default Mon)
@@ -103,11 +104,11 @@ Options:
   --day-of-month  day for monthly backup (default 1 and 15)
   --clean         remove original files
   --s3            store backups to S3 compatible service
-                  (uses env vars: S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY, 
+                  (uses env vars: S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY,
                   S3_BUCKET, S3_REGION, S3_ENDPOINT)
 
 Hint:
-  Use array to select several days of week: --day-of-week '[1, 3, 5]'  
+  Use array to select several days of week: --day-of-week '[1, 3, 5]'
   Or several days for monthly backups: --day-of-month '[1, 10, 20]'
 
 Examples:
