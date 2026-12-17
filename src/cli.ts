@@ -123,7 +123,7 @@ const main = async () => {
 	const args = getArgs()
 
 	if (args.options.v || args.options.version) {
-		const version = '1.2.0'
+		const version = '1.2.1'
 		console.log(`backroll ${version}`)
 		process.exit(0)
 	}
